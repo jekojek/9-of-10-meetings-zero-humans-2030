@@ -54,5 +54,10 @@ if (!/^2030: 9 of 10 /.test(text)) {
   console.error('gate fail: line must open with the 2030 headline and its number');
   process.exit(1);
 }
+// Wholesome, shareable line: no links, handles, or shouting caps runs.
+if (/https?:|www\.|@\w/.test(text) || /[A-Z]{4,}/.test(text)) {
+  console.error('gate fail: line must stay plain wholesome text');
+  process.exit(1);
+}
 console.log(`entry.txt written: ${chars}/160 characters`);
 console.log(text);
